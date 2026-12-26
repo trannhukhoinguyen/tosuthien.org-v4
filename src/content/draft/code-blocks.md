@@ -51,7 +51,7 @@ export async function getPosts() {
   const posts = await getCollection('blog');
   return posts
     .sort((a, b) => a.data.pubDate - b.data.pubDate);
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .sort((a, b) => b.data.pubDate?.valueOf() - a.data.pubDate?.valueOf())
     .filter((post) => !post.data.isDraft)
     .map((post) => ({ ...post, url: `/post/${post.id}/` }));
 }

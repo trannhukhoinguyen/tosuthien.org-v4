@@ -12,7 +12,7 @@ interface Props {
 
 const { post, chapterCount } = Astro.props;
 const updated =
-  post.updatedDate && post.updatedDate.valueOf() !== post.pubDate.valueOf() ? formatLongDate(post.updatedDate) : undefined;
+  post.updatedDate && post.updatedDate.valueOf() !== post.pubDate?.valueOf() ? formatLongDate(post.updatedDate) : undefined;
 ---
 
 <header class="mx-auto max-w-measure pt-6 lg:pt-12">

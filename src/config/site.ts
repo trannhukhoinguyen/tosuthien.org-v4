@@ -58,7 +58,7 @@ export const FOOTER: {
 
 /**
  * Archive overview: posts grouped into themes for the yearly chart. Each theme matches one of
- * the five post categories, so every post lands in exactly the theme named after its category
+ * the five post CATEGORIES, so every post lands in exactly the theme named after its category
  * (posts outside these categories would be counted under "Other"; the tags test forbids them).
  * Order is also the chart's colour slot order (keep it; it is part of the colour-blind safety).
  */
@@ -68,8 +68,10 @@ export const ARCHIVE_THEMES: readonly { name: string; tags?: readonly string[]; 
   { name: 'Customization', categories: ['Customization'] },
 ];
 
-/** Tags treated as article series, in priority order. */
-export const SITE_SERIES: readonly string[] = ['Getting-Started'];
+/** TAGS treated as article series, in priority order. */
+export const SITE_SERIES: readonly string[] = [
+  'Bồ Đề Tâm', 'Bồ Tát Giới',
+];
 
 /** Every tag a post may use. Add a tag here before using it in a post; a test enforces this. */
 export const ALLOWED_TAGS = {

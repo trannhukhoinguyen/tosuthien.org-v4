@@ -13,7 +13,7 @@ export interface PostSource {
   body?: string;
   data: {
     title: string;
-    description: string;
+    description?: string;
     pubDate: Date;
     updatedDate?: Date;
     heroImage?: string;
@@ -26,7 +26,7 @@ export interface Post<E extends PostSource = PostSource> {
   slug: string;
   url: string;
   title: string;
-  description: string;
+  description?: string;
   category: string;
   categoryHref: string;
   tags: string[];
@@ -84,7 +84,7 @@ export function toPost<E extends PostSource>(entry: E): Post<E> {
     slug: entry.id,
     url: `/post/${entry.id}/`,
     title: data.title,
-    description: data.description,
+    description: data.description ?? '',
     category,
     categoryHref: categoryHref(category),
     tags: data.tags.map((t) => t.trim()).filter(Boolean),
@@ -92,7 +92,7 @@ export function toPost<E extends PostSource>(entry: E): Post<E> {
     updatedDate: data.updatedDate,
     dateText: formatListDate(data.pubDate),
     longDate: formatLongDate(data.pubDate),
-    isoDate: data.pubDate.toISOString(),
+    isoDate: data.pubDate?.toISOString(),
     readingMinutes: getReadingTime(getWordCount(entry.body ?? '')),
     cover,
     entry,
@@ -102,7 +102,7 @@ export function toPost<E extends PostSource>(entry: E): Post<E> {
 /** Newest first; same day falls back to title for a stable order. */
 export function sortPosts<P extends Pick<Post, 'pubDate' | 'title'>>(posts: P[]): P[] {
   return [...posts].sort(
-    (a, b) => b.pubDate.valueOf() - a.pubDate.valueOf() || a.title.localeCompare(b.title),
+    (a, b) => b.pubDate?.valueOf() - a.pubDate?.valueOf() || a.title.localeCompare(b.title),
   );
 }
 
@@ -175,7 +175,7 @@ export function relatedPosts<P extends Pick<Post, 'slug' | 'tags' | 'category' |
       return { p, score };
     })
     .filter(({ score }) => score > 0)
-    .sort((a, b) => b.score - a.score || b.p.pubDate.valueOf() - a.p.pubDate.valueOf())
+    .sort((a, b) => b.score - a.score || b.p.pubDate?.valueOf() - a.p.pubDate?.valueOf())
     .slice(0, limit)
     .map(({ p }) => p);
 }

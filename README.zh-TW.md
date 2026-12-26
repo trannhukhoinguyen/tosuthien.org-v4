@@ -180,7 +180,7 @@ export const LOCALE = {
 
 日期將顯示為「2026年11月1日」格式。
 
-示範文章同時作為使用說明：[Configuring Chapter](./src/content/blog/configuring-chapter.md) 說明各項設定，[Writing Long-Form Posts with Chapters](./src/content/blog/writing-long-form-posts.md) 說明章節、系列與草稿，[用中文寫部落格](./src/content/blog/chinese-interface.md) 說明中文介面設定，並作為中文排版範例。不再需要時可直接刪除。
+示範文章同時作為使用說明：[Configuring Chapter](src/content/draft/configuring-chapter.md) 說明各項設定，[Writing Long-Form Posts with Chapters](src/content/draft/writing-long-form-posts.md) 說明章節、系列與草稿，[用中文寫部落格](src/content/draft/chinese-interface.md) 說明中文介面設定，並作為中文排版範例。不再需要時可直接刪除。
 
 ## 撰寫文章
 
