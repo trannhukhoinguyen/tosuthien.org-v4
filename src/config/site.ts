@@ -1,8 +1,8 @@
 // Site configuration: edit this file to make the theme yours.
 export const SITE_CONFIG = {
-  title: 'Chapter',
+  title: 'Tổ Sư Thiền',
   description: 'A three-column Astro theme for long-form technical posts and series.',
-  author: 'Your Name',
+  author: 'TỔ SƯ THIỀN',
   url: 'https://example.com',
   /**
    * IANA time zone for post dates, e.g. 'America/New_York' or 'Asia/Taipei'. Leave undefined to use
@@ -27,8 +27,8 @@ export const DEFAULT_AVATAR = IMAGES.defaultAvatar;
 
 // Author block. Leave a link empty ('') to hide it.
 export const AUTHOR = {
-  name: 'Your Name',
-  role: 'Software Engineer · Somewhere',
+  name: 'TỔ SƯ THIỀN',
+  role: 'Tham thiền',
   bio: 'Writing about the things I build and learn.',
   avatar: IMAGES.defaultAvatar,
   links: {

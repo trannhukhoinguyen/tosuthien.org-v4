@@ -16,7 +16,7 @@ You can make Chapter yours without touching a component. Settings live in four f
 export const SITE_CONFIG = {
   title: 'My Blog',
   description: 'Notes on the things I build.',
-  author: 'Your Name',
+  author: 'TỔ SƯ THIỀN',
   url: 'https://example.com',
   timeZone: 'America/New_York',
 } as const;

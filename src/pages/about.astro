@@ -10,8 +10,7 @@ import Icon from '../components/ui/Icon.astro';
 import Chip from '../components/ui/Chip.astro';
 import SectionLabel from '../components/ui/SectionLabel.astro';
 import '../styles/article-prose.css';
-import { Content } from '../content/about.md';
-import { AUTHOR, FOOTER } from '../config/site';
+import { AUTHOR, FOOTER } from '@/config';
 import { UI } from '../config/ui';
 import { getCategoryCounts, getSortedPosts, getYearCounts } from '../lib/posts';
 
@@ -27,6 +26,14 @@ const links = (
 const [categories, posts, years] = await Promise.all([getCategoryCounts(), getSortedPosts(), getYearCounts()]);
 const firstYear = years.length ? Math.min(...years.map((y) => y.year)) : undefined;
 const linkClass = 'text-accent hover:underline';
+
+const aboutModules = import.meta.glob('../content/about.{mdx,md}', { eager: true }) as Record<
+  string,
+  { Content: any }
+>;
+const aboutMod =
+  aboutModules['../content/about.mdx'] ?? aboutModules['../content/about.md'];
+const Content = aboutMod?.Content;
 ---
 
 <Layout variant="list" current="about" title={UI.about.title}>
@@ -67,7 +74,9 @@ const linkClass = 'text-accent hover:underline';
     </div>
 
     <div class="article-prose" data-unnumbered>
-      <Content />
+      {
+        Content && <Content />
+      }
     </div>
 
     <div class="mx-auto max-w-measure">
