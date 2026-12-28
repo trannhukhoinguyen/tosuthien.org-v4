@@ -27,6 +27,8 @@ export const UI = {
     leftRail: 'Sidebar',
     rightRail: 'More',
     breadcrumb: 'Breadcrumb',
+    lookup: 'Lookup data',
+    novice: 'Novice monk',
   },
   theme: {
     toggle: 'Toggle dark mode',
