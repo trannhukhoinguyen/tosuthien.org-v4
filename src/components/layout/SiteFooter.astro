@@ -2,7 +2,7 @@
 /**
  * Site footer: copyright, post license and theme credit, all set in FOOTER (config/site.ts).
  */
-import { FOOTER } from '../../config/site';
+import { FOOTER } from '@/config';
 
 const year = new Date().getFullYear();
 const years = FOOTER.startYear && FOOTER.startYear < year ? `${FOOTER.startYear}–${year}` : `${year}`;
