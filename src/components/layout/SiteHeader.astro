@@ -6,10 +6,10 @@
 import ThemeToggle from '../ThemeToggle';
 import SearchButton from './SearchButton.astro';
 import ReadingProgress from './ReadingProgress.astro';
-import { SITE_TITLE } from '../../config/site';
+import { SITE_TITLE } from '@/config';
 import type { NavKey, RailLeft, RailRight } from './nav';
 import { NAV_ITEMS } from './nav';
-import { UI } from '../../config/ui';
+import { UI } from '@/config/ui.ts';
 
 interface Props {
   left: RailLeft;
@@ -30,7 +30,7 @@ const { left, right, current, progress = false } = Astro.props;
     <nav class="links" aria-label={UI.nav.label}>
       {
         NAV_ITEMS.map((item) => (
-          <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>
+          <a href={item.href} aria-current={item.key === current ? 'page' : undefined} target={item.href.includes('http') ? '_blank' : '_self'}>
             {item.label}
           </a>
         ))

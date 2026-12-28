@@ -6,9 +6,9 @@
  */
 import Chip from '../ui/Chip.astro';
 import SectionLabel from '../ui/SectionLabel.astro';
-import { getCategoryCounts, getTagCounts } from '../../lib/posts';
+import { getCategoryCounts, getTagCounts } from '@/lib/posts.ts';
 import { NAV_ITEMS, type NavKey } from './nav';
-import { UI } from '../../config/ui';
+import { UI } from '@/config/ui.ts';
 
 interface Props {
   current?: NavKey;
@@ -27,6 +27,7 @@ const [categories, tags] = await Promise.all([getCategoryCounts(), getTagCounts(
             <a
               href={item.href}
               aria-current={item.key === current ? 'page' : undefined}
+              target={item.href.includes('http') ? '_blank' : '_self'}
               class:list={['flex min-h-12 items-center text-ui text-fg', item.key === current && 'font-semibold']}
             >
               {item.label}
