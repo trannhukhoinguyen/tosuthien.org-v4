@@ -15,7 +15,7 @@ export const SITE_CONFIG = {
 // Default images (files in public/)
 export const IMAGES = {
   /** Fallback social card for pages without a cover image. */
-  defaultBlog: '/og-default.png',
+  defaultBlog: '/og-default.avif',
   defaultAvatar: '/avatar.svg',
 } as const;
 
